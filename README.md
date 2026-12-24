@@ -1,12 +1,28 @@
 # Wishlight · Advent Day 10
 
+**[Play Wishlight on GitHub Pages](https://mightyxdrip-lgtm.github.io/day-10-advent/)**
+
 Wishlight is a Christmas tree that dances to your music. Hang a wish on a branch, start a song, and watch your ornament light up as a little ball bounces across the keyboard.
 
 The Day 10 challenge was to combine two earlier missions. I took the message-filled ornaments from [Winter Wishes](https://github.com/mightyxdrip-lgtm/winter-wishes) and the audio visualiser from [Keybed](https://github.com/mightyxdrip-lgtm/audio-visualiser-keybed). The idea was to make the decorations part of the visualiser. Each wish you add gives the music another light to play with.
 
-## Try it
+## Live preview
+
+Click either preview to open the site. The layout adjusts to your screen.
+
+<table>
+  <tr><th>Desktop</th><th>Mobile</th></tr>
+  <tr>
+    <td valign="top"><a href="https://mightyxdrip-lgtm.github.io/day-10-advent/"><img src="assets/desktop.png" width="720" alt="Wishlight with the bouncing keyboard and Christmas tree side by side"></a></td>
+    <td valign="top"><a href="https://mightyxdrip-lgtm.github.io/day-10-advent/"><img src="assets/mobile.png" width="130" alt="Wishlight on a phone with the tree below the music player"></a></td>
+  </tr>
+</table>
+
+## Try it offline
 
 Download the repository using **Code → Download ZIP**, extract it, and open **Wishlight.html** in a modern browser. Keep the files together. The site runs offline without a build step or a server.
+
+## How to play
 
 The tree starts with five sample wishes and a soft instrumental version of *Jingle Bells*. If the browser pauses autoplay, press **▶**. The included song loops until you pause it or choose another track.
 
@@ -27,10 +43,12 @@ To time the jumps, the script looks for sudden increases in energy in 10-millise
 
 | File | What’s inside |
 | --- | --- |
+| [index.html](index.html) | Opens Wishlight from the GitHub Pages homepage |
 | [Wishlight.html](Wishlight.html) | Page layout, canvases, player controls and wish forms |
 | [style.css](style.css) | Desktop and mobile layouts, ornaments and controls |
 | [script.js](script.js) | Canvas drawing, beat detection, playback and saved wishes |
 | [assets/bells.js](assets/bells.js) | The bundled instrumental, encoded so it works offline |
+| [assets/desktop.png](assets/desktop.png) and [assets/mobile.png](assets/mobile.png) | Screenshots for the previews above |
 | [.vscode/settings.json](.vscode/settings.json) | The Wishlight window title in VS Code |
 
 The included instrumental was generated with OpenAI Sound using James Lord Pierpont’s 1857 song *Jingle Bells*.
