@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a1613" />
+    <title>Wishlight</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <main>
+      <div class="scene">
+        <canvas id="winter" aria-hidden="true"></canvas>
+        <div class="layout">
+          <section id="stage" class="stage" aria-label="Music-reactive Christmas tree">
+            <span id="mode" hidden></span>
+            <div class="tree">
+              <div id="beat-light" aria-hidden="true"></div>
+              <canvas id="tree-canvas" width="650" height="750" aria-hidden="true"></canvas>
+              <canvas id="tree-decorations" width="650" height="750" aria-hidden="true"></canvas>
+              <div id="branches" aria-label="Ornaments on the tree"></div>
+            </div>
+            <div class="tree-actions">
+              <button type="button" class="button primary" id="add-wish">+ Hang a wish</button>
+              <a class="link" href="#wish-list">Read wishes (<span id="wish-count"></span>)</a>
+            </div>
+            <p id="placement" role="status" hidden>
+              Pick a + on the tree.
+              <button type="button" id="cancel-place" class="text-button">Cancel</button>
+            </p>
+          </section>
+          <section class="player" aria-label="Music player">
+            <h1>Wishlight</h1>
+            <p class="intro">A Christmas tree that dances to your music.</p>
+            <input type="file" id="song" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.aac" hidden />
+            <div class="player-actions">
+              <button type="button" class="button primary" id="choose">Choose a song</button>
+              <button type="button" class="link" id="preview" aria-pressed="false">
+                Preview lights
+              </button>
+            </div>
+            <div class="transport" id="transport" hidden>
+              <button id="play" type="button" class="play-button" aria-label="Play">
+                <span aria-hidden="true">▶</span>
+              </button>
+              <div class="transport-details">
+                <div class="track-line"><span id="track"></span><span id="clock">0:00</span></div>
+                <input
+                  id="seek"
+                  type="range"
+                  aria-label="Playback position"
+                  min="0"
+                  max="1"
+                  step="0.1"
+                  value="0"
+                />
+              </div>
+            </div>
+            <p id="audio-status" class="status" role="status"></p>
+            <canvas
+              id="keybed"
+              class="keybed"
+              role="img"
+              aria-label="3D keyboard with music-reactive keys and a bouncing ball"
+            ></canvas>
+            <div class="keyboard-controls">
+              <label for="bounce-height" class="bounce-control"
+                >Bounce height
+                <input id="bounce-height" type="range" min="0" max="100" value="52" />
+              </label>
+              <fieldset id="ball-colors" class="ball-colors">
+                <legend>Ball color</legend>
+                <button
+                  type="button"
+                  aria-label="Ice blue"
+                  aria-pressed="true"
+                  data-color="#69ebff"
+                ></button>
+                <button
+                  type="button"
+                  aria-label="Violet"
+                  aria-pressed="false"
+                  data-color="#ac99ff"
+                ></button>
+                <button
+                  type="button"
+                  aria-label="Coral"
+                  aria-pressed="false"
+                  data-color="#ff9366"
+                ></button>
+              </fieldset>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section class="wishes" id="wish-list" aria-labelledby="wish-title">
+        <h2 id="wish-title">Wishes on the tree</h2>
+        <ul id="messages" class="wish-list"></ul>
+        <p class="local-note" id="save-status">Wishes are saved in this browser.</p>
+        <a class="link" href="#stage">Back to the tree ↑</a>
+      </section>
+    </main>
+
+    <dialog id="write-dialog" aria-labelledby="write-title">
+      <div class="dialog-head">
+        <h2 id="write-title">Hang a wish</h2>
+        <button type="button" class="close" data-close aria-label="Close">×</button>
+      </div>
+      <form id="wish-form">
+        <label
+          >Your name <span>(optional)</span><input name="author" maxlength="40" placeholder="Name"
+        /></label>
+        <label
+          >Your wish<textarea
+            name="message"
+            rows="3"
+            maxlength="180"
+            required
+            placeholder="I wish for…"
+          ></textarea>
+        </label>
+        <fieldset>
+          <legend>Ornament color</legend>
+          <div id="color-options" class="color-options"></div>
+        </fieldset>
+        <button class="button primary" type="submit">Hang on the tree</button>
+      </form>
+    </dialog>
+
+    <dialog id="read-dialog" aria-labelledby="read-title">
+      <div class="dialog-head">
+        <h2 id="read-title">A wish</h2>
+        <button type="button" class="close" data-close aria-label="Close">×</button>
+      </div>
+      <p id="read-message"></p>
+      <p id="read-author"></p>
+      <button type="button" class="text-button" id="remove">Remove wish</button>
+    </dialog>
+    <template id="wish-row">
+      <li>
+        <button type="button" class="wish-row">
+          <span class="wish-copy"><strong></strong><small></small></span>
+          <span class="arrow" aria-hidden="true">›</span>
+        </button>
+      </li>
+    </template>
+
+    <!-- Jingle Bells audio data for offline playback -->
+    <script id="bells" src="assets/bells.js"></script>
+  </body>
+</html>
